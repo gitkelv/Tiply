@@ -1,0 +1,40 @@
+const DEMO_MODE = false; // 🔁 change to true if you want fake demo
+
+async function tip() {
+  if (!signer) {
+    alert("Connect wallet first");
+    return;
+  }
+
+  if (DEMO_MODE) {
+    animateCoin();
+    showToast();
+    return;
+  }
+
+  // ✅ Replace ONLY this line with real Tempo USDC address
+  const tokenAddress = 
+  // ✅ Your creator wallet (you can put yours for testing)
+  const creatorAddress = "0xREPLACE_WITH_CREATOR_WALLET";
+
+  const abi = [
+    "function transfer(address to, uint amount) external returns (bool)"
+  ];
+
+  const token = new ethers.Contract(tokenAddress, abi, signer);
+
+  const amount = ethers.parseUnits("0.1", 6); // 💡 safer test amount
+
+  try {
+    const tx = await token.transfer(creatorAddress, amount);
+
+    console.log("TX SENT:", tx.hash);
+
+    animateCoin();
+    showToast();
+
+  } catch (err) {
+    console.error(err);
+    alert("Transaction failed — check network or balance");
+  }
+}

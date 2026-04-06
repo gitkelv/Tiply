@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tiply</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <img src="images/logo.png" class="logo"/>
+  </div>
+  <button id="connectBtn" class="btn-outline">Connect</button>
+</header>
+
+<section class="hero">
+  <h1>Support creators instantly</h1>
+  <p>Fast, simple tipping powered by stablecoins</p>
+  <button id="connectHero" class="btn-primary">Get Started</button>
+</section>
+
+<section class="creators">
+  <h2>Trending creators</h2>
+
+  <div class="creator-grid">
+
+    <div class="card">
+      <img src="images/avatar.png" class="avatar"/>
+      <h3>@alice</h3>
+      <button onclick="tip()" class="btn-tip">Tip $1</button>
+    </div>
+
+    <div class="card">
+      <img src="images/avatar.png" class="avatar"/>
+      <h3>@bob</h3>
+      <button onclick="tip()" class="btn-tip">Tip $1</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Floating coin animation -->
+<div id="coin" class="coin">🪙</div>
+
+<!-- Toast -->
+<div id="toast" class="toast">Tip sent 🎉</div>
+
+<script src="https://cdn.ethers.io/lib/ethers-6.6.0.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
